@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es" x-data="{ darkMode: false, sidebarOpen: false }" :class="{ 'dark': darkMode }">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRM Clínica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs" defer></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside
+            class="w-64 bg-white dark:bg-gray-800 shadow-md fixed inset-y-0 left-0 transform transition-transform duration-300 ease-in-out z-40 lg:translate-x-0 lg:static lg:inset-0"
+            :class="{ '-translate-x-full': !sidebarOpen, 'translate-x-0': sidebarOpen }">
+            <div class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+                <span class="text-xl font-bold text-indigo-600">Los Reyes del Injerto</span>
+                <button class="lg:hidden" @click="sidebarOpen=false">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <nav class="p-4 space-y-2 overflow-y-auto h-[calc(100%-4rem)]">
+                <!-- Inicio -->
+                <a href="index.html"
+                    class="flex items-center p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                    <i data-lucide="home" class="w-5 h-5 mr-2"></i> Inicio
+                </a>
+
+                <!-- Administrativo -->
+                <a href="administracion.html"
+                    class="flex items-center p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                    <i data-lucide="file-text" class="w-5 h-5 mr-2"></i> Administrativo
+                </a>
+
+                <!-- Agenda -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="calendar" class="w-5 h-5 mr-2"></i>
+                        Agenda
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="agenda_santafe.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Santa Fe</a>
+                        <a href="agenda_pedregal.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Pedregal</a>
+                        <a href="agenda_queretaro.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Querétaro</a>
+                    </div>
+                </div>
+
+                <!-- Inventario -->
+                <a href="inventario.html"
+                    class="flex items-center p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                    <i data-lucide="package" class="w-5 h-5 mr-2"></i> Inventario
+                </a>
+
+                <!-- Procedimientos -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="scissors" class="w-5 h-5 mr-2"></i> Procedimientos
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="procedimientos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Procedimientos</a>
+                        <a href="tratamientos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Tratamientos</a>
+                    </div>
+                </div>
+
+                <!-- Ventas -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 mr-2"></i> Ventas
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="crear_led.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Generar Lead</a>
+                        <a href="ver_led.html" class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Ver
+                            Leads</a>
+                    </div>
+                </div>
+
+                <!-- Finanzas -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="wallet" class="w-5 h-5 mr-2"></i> Finanzas
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="gastos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Gastos</a>
+                        <a href="cortes.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Cortes diarios</a>
+                        <a href="ingresos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Reporte de clinica</a>
+                        <a href="presupuestos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Presupuestos</a>
+                        <a href="cortes_caja.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Cortes de caja</a>
+                        <a href="layout.bbva.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Layaut de bbva</a>
+                        <a href="reportes.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Reportes</a>
+
+                    </div>
+                </div>
+
+                <!-- Clientes -->
+                <a href="clientes.html"
+                    class="flex items-center p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                    <i data-lucide="users" class="w-5 h-5 mr-2"></i> Clientes
+                </a>
+
+                <!-- Eventos -->
+                <a href="eventos.html"
+                    class="flex items-center p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                    <i data-lucide="calendar-days" class="w-5 h-5 mr-2"></i> Eventos
+                </a>
+
+                <!-- Marketing -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="megaphone" class="w-5 h-5 mr-2"></i> Marketing
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="#" class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Campañas</a>
+                        <a href="#" class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Redes
+                            Sociales</a>
+                        <a href="#" class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Email
+                            Marketing</a>
+                    </div>
+                </div>
+
+                <!-- Usuarios -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="user-cog" class="w-5 h-5 mr-2"></i> Usuarios
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="roles.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Roles</a>
+                        <a href="crear_usuarios.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Nuevo Usuarios</a>
+                        <a href="usuarios.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Usuarios</a>
+                    </div>
+                </div>
+
+                <!-- Monitoreo -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="activity" class="w-5 h-5 mr-2"></i> Monitoreo
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="logeos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Logs</a>
+                        <a href="alertas.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Alertas</a>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <div class="flex flex-col flex-1 overflow-hidden">
+            <!-- Topbar -->
+            <header class="flex items-center justify-between p-4 bg-white dark:bg-gray-800 shadow-md">
+                <div class="flex items-center space-x-2">
+                    <button class="lg:hidden" @click="sidebarOpen=true">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <h1 class="text-lg font-semibold">Dashboard</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button @click="darkMode=!darkMode" class="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700">
+                        <i data-lucide="moon" x-show="!darkMode" class="w-5 h-5"></i>
+                        <i data-lucide="sun" x-show="darkMode" class="w-5 h-5"></i>
+                    </button>
+                    <img src="https://i.pravatar.cc/40" class="rounded-full w-8 h-8" />
+                </div>
+            </header>
+
+            <!-- Main content -->
+            <main class="flex-1 overflow-y-auto p-6 bg-gray-50 dark:bg-gray-900">
+
+                <!-- Contenedor de la sección Alertas CRM -->
+              <div class="p-6 bg-gray-900 min-h-screen text-white">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold">Gestión de Roles</h2>
+        <button onclick="openCreateRoleModal()" class="bg-indigo-600 px-4 py-2 rounded hover:bg-indigo-500">
+            + Crear Rol
+        </button>
+    </div>
+
+    <!-- Tabla de Roles -->
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-gray-800 rounded-lg shadow-lg">
+            <thead>
+                <tr class="bg-gray-700 text-gray-300">
+                    <th class="px-6 py-3 text-left text-sm font-semibold">ID</th>
+                    <th class="px-6 py-3 text-left text-sm font-semibold">Nombre del Rol</th>
+                    <th class="px-6 py-3 text-left text-sm font-semibold">Permisos</th>
+                    <th class="px-6 py-3 text-center text-sm font-semibold">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b border-gray-700">
+                    <td class="px-6 py-4">1</td>
+                    <td class="px-6 py-4">Administrador</td>
+                    <td class="px-6 py-4">Usuarios, Roles, Reportes, Configuración</td>
+                    <td class="px-6 py-4 text-center">
+                        <button onclick="openEditRoleModal(1)" class="bg-yellow-500 px-3 py-1 rounded hover:bg-yellow-400 text-black">
+                            Editar
+                        </button>
+                        <button class="bg-red-600 px-3 py-1 rounded hover:bg-red-500">Eliminar</button>
+                    </td>
+                </tr>
+                <tr class="border-b border-gray-700">
+                    <td class="px-6 py-4">2</td>
+                    <td class="px-6 py-4">Doctor</td>
+                    <td class="px-6 py-4">Pacientes, Citas</td>
+                    <td class="px-6 py-4 text-center">
+                        <button onclick="openEditRoleModal(2)" class="bg-yellow-500 px-3 py-1 rounded hover:bg-yellow-400 text-black">
+                            Editar
+                        </button>
+                        <button class="bg-red-600 px-3 py-1 rounded hover:bg-red-500">Eliminar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal Crear Rol -->
+    <div id="createRoleModal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg w-96">
+            <h3 class="text-xl font-bold mb-4">Crear Rol</h3>
+            <form>
+                <label class="block mb-2">Nombre del Rol</label>
+                <input type="text" class="w-full px-3 py-2 rounded bg-gray-700 text-white mb-4" placeholder="Ej. Recepción">
+
+                <label class="block mb-2">Permisos</label>
+                <div class="space-y-2 mb-4">
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Usuarios</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Roles</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Pacientes</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Citas</label>
+                </div>
+
+                <div class="flex justify-end space-x-2">
+                    <button type="button" onclick="closeCreateRoleModal()" class="bg-gray-600 px-3 py-1 rounded hover:bg-gray-500">Cancelar</button>
+                    <button type="submit" class="bg-indigo-600 px-3 py-1 rounded hover:bg-indigo-500">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Editar Rol -->
+    <div id="editRoleModal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg w-96">
+            <h3 class="text-xl font-bold mb-4">Editar Rol</h3>
+            <form>
+                <label class="block mb-2">Nombre del Rol</label>
+                <input type="text" id="editRoleName" class="w-full px-3 py-2 rounded bg-gray-700 text-white mb-4">
+
+                <label class="block mb-2">Permisos</label>
+                <div class="space-y-2 mb-4">
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Usuarios</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Roles</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Pacientes</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Citas</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Reportes</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Finanzas</label>
+                </div>
+
+                <div class="flex justify-end space-x-2">
+                    <button type="button" onclick="closeEditRoleModal()" class="bg-gray-600 px-3 py-1 rounded hover:bg-gray-500">Cancelar</button>
+                    <button type="submit" class="bg-green-600 px-3 py-1 rounded hover:bg-green-500">Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openCreateRoleModal() {
+        document.getElementById('createRoleModal').classList.remove('hidden');
+    }
+    function closeCreateRoleModal() {
+        document.getElementById('createRoleModal').classList.add('hidden');
+    }
+    function openEditRoleModal(id) {
+        document.getElementById('editRoleModal').classList.remove('hidden');
+        document.getElementById('editRoleName').value = (id === 1) ? 'Administrador' : 'Doctor';
+    }
+    function closeEditRoleModal() {
+        document.getElementById('editRoleModal').classList.add('hidden');
+    }
+</script>
+
+
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="p-4 bg-white dark:bg-gray-800 shadow text-center text-sm text-gray-500">
+                © 2025 Los Reyes del Injerto - CRM
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

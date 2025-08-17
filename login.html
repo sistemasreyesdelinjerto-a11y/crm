@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-gray-100 dark:bg-gray-900">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login CRM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="h-full">
+
+<!-- Página de login CRM -->
+<div class="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
+    <div class="w-full max-w-md p-8 space-y-6 bg-white dark:bg-gray-800 rounded-lg shadow-md">
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 text-center">Iniciar Sesión</h2>
+        <form action="/login" method="POST" class="space-y-4" id="loginForm">
+            <!-- CSRF Token (para Laravel) -->
+            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+
+            <!-- Email -->
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Correo Electrónico</label>
+                <input type="email" name="email" id="email" required placeholder="correo@ejemplo.com"
+                       class="mt-1 block w-full px-4 py-2 border rounded-lg bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+            <!-- Contraseña -->
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Contraseña</label>
+                <input type="password" name="password" id="password" required placeholder="********"
+                       class="mt-1 block w-full px-4 py-2 border rounded-lg bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+
+            <!-- Botón de login -->
+            <div>
+                <button type="submit" class="w-full px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500">Entrar</button>
+            </div>
+        </form>
+
+        <!-- Mensaje de error -->
+        <div id="errorMsg" class="text-red-500 text-sm hidden">Correo o contraseña incorrectos.</div>
+
+        <!-- Enlaces adicionales -->
+        <div class="flex justify-between text-sm text-gray-600 dark:text-gray-300">
+            <a href="#" class="hover:underline">¿Olvidaste tu contraseña?</a>
+            <a href="#" class="hover:underline">Registrarse</a>
+        </div>
+    </div>
+</div>
+
+<!-- Script para validación básica y feedback -->
+<script>
+    const loginForm = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('errorMsg');
+
+    loginForm.addEventListener('submit', function(e) {
+        // Ejemplo de validación simple
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        if(email === '' || password === '') {
+            e.preventDefault();
+            errorMsg.textContent = 'Todos los campos son obligatorios.';
+            errorMsg.classList.remove('hidden');
+        }
+    });
+</script>
+
+</body>
+</html>
