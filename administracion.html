@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es" x-data="{ darkMode: false, tab: 'resumen' }" :class="{ 'dark': darkMode }">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administración - CRM Clínica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs" defer></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside
+            class="w-64 bg-white dark:bg-gray-800 shadow-md fixed inset-y-0 left-0 transform transition-transform duration-300 ease-in-out z-40 lg:translate-x-0 lg:static lg:inset-0"
+            :class="{ '-translate-x-full': !sidebarOpen, 'translate-x-0': sidebarOpen }">
+            <div class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+                <span class="text-xl font-bold text-indigo-600">Los Reyes del Injerto</span>
+                <button class="lg:hidden" @click="sidebarOpen=false">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <nav class="p-4 space-y-2 overflow-y-auto h-[calc(100%-4rem)]">
+                <!-- Inicio -->
+                <a href="index.html"
+                    class="flex items-center p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                    <i data-lucide="home" class="w-5 h-5 mr-2"></i> Inicio
+                </a>
+
+                <!-- Administrativo -->
+                <a href="administracion.html"
+                    class="flex items-center p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                    <i data-lucide="file-text" class="w-5 h-5 mr-2"></i> Administrativo
+                </a>
+
+                <!-- Agenda -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="calendar" class="w-5 h-5 mr-2"></i>
+                        Agenda
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="agenda_santafe.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Santa Fe</a>
+                        <a href="agenda_pedregal.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Pedregal</a>
+                        <a href="agenda_queretaro.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Querétaro</a>
+                    </div>
+                </div>
+
+                <!-- Inventario -->
+                <a href="inventario.html"
+                    class="flex items-center p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                    <i data-lucide="package" class="w-5 h-5 mr-2"></i> Inventario
+                </a>
+
+                <!-- Procedimientos -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="scissors" class="w-5 h-5 mr-2"></i> Procedimientos
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="procedimientos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Procedimientos</a>
+                        <a href="tratamientos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Tratamientos</a>
+                    </div>
+                </div>
+
+                <!-- Ventas -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 mr-2"></i> Ventas
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="crear_led.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Generar Lead</a>
+                        <a href="ver_led.html" class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Ver
+                            Leads</a>
+                    </div>
+                </div>
+
+                <!-- Finanzas -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="wallet" class="w-5 h-5 mr-2"></i> Finanzas
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="gastos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Gastos</a>
+                        <a href="cortes.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Cortes diarios</a>
+                        <a href="ingresos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Reporte de clinica</a>
+                        <a href="presupuestos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Presupuestos</a>
+                        <a href="cortes_caja.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Cortes de caja</a>
+                        <a href="layout.bbva.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Layaut de bbva</a>
+                        <a href="reportes.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Reportes</a>
+
+                    </div>
+                </div>
+
+                <!-- Clientes -->
+                <a href="clientes.html"
+                    class="flex items-center p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                    <i data-lucide="users" class="w-5 h-5 mr-2"></i> Clientes
+                </a>
+
+                <!-- Eventos -->
+                <a href="eventos.html"
+                    class="flex items-center p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                    <i data-lucide="calendar-days" class="w-5 h-5 mr-2"></i> Eventos
+                </a>
+
+                <!-- Marketing -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="megaphone" class="w-5 h-5 mr-2"></i> Marketing
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="#" class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Campañas</a>
+                        <a href="#" class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Redes
+                            Sociales</a>
+                        <a href="#" class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Email
+                            Marketing</a>
+                    </div>
+                </div>
+
+                <!-- Usuarios -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="user-cog" class="w-5 h-5 mr-2"></i> Usuarios
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="roles.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Roles</a>
+                        <a href="crear_usuarios.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Nuevo Usuarios</a>
+                        <a href="usuarios.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Usuarios</a>
+                    </div>
+                </div>
+
+                <!-- Monitoreo -->
+                <div x-data="{ open: false }">
+                    <button @click="open=!open"
+                        class="flex items-center w-full p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-800">
+                        <i data-lucide="activity" class="w-5 h-5 mr-2"></i> Monitoreo
+                        <i :class="open ? 'rotate-180' : ''" data-lucide="chevron-down"
+                            class="ml-auto w-4 h-4 transition-transform"></i>
+                    </button>
+                    <div x-show="open" class="ml-6 mt-1 space-y-1">
+                        <a href="logeos.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Logs</a>
+                        <a href="alertas.html"
+                            class="block p-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-700">Alertas</a>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <div class="flex flex-col flex-1 overflow-hidden">
+            <!-- Topbar -->
+            <header class="flex items-center justify-between p-4 bg-white dark:bg-gray-800 shadow-md">
+                <h1 class="text-lg font-semibold">Administración</h1>
+                <div class="flex items-center space-x-4">
+                    <button @click="darkMode=!darkMode" class="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700">
+                        <i data-lucide="moon" x-show="!darkMode" class="w-5 h-5"></i>
+                        <i data-lucide="sun" x-show="darkMode" class="w-5 h-5"></i>
+                    </button>
+                    <img src="https://i.pravatar.cc/40" class="rounded-full w-8 h-8" />
+                </div>
+            </header>
+
+            <!-- Tabs -->
+            <main class="flex-1 overflow-y-auto p-6 bg-gray-50 dark:bg-gray-900">
+                <div class="mb-6 flex space-x-4">
+                    <button @click="tab='resumen'"
+                        :class="tab==='resumen' ? 'bg-indigo-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200'"
+                        class="px-4 py-2 rounded-lg shadow">Resumen</button>
+                    <button @click="tab='ventas'"
+                        :class="tab==='ventas' ? 'bg-indigo-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200'"
+                        class="px-4 py-2 rounded-lg shadow">Ventas</button>
+                    <button @click="tab='especialistas'"
+                        :class="tab==='especialistas' ? 'bg-indigo-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200'"
+                        class="px-4 py-2 rounded-lg shadow">Especialistas</button>
+                </div>
+
+                <!-- Resumen de procedimientos y personal -->
+                <div x-show="tab==='resumen'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Especialistas -->
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow">
+                        <h2 class="text-xl font-bold mb-4">Especialistas y Enfermeros</h2>
+                        <ul class="space-y-2">
+                            <li>Dr. Martínez - 5 procedimientos</li>
+                            <li>Dra. Gómez - 3 procedimientos</li>
+                            <li>Enfermero Juan - 8 asistencias</li>
+                        </ul>
+                    </div>
+
+                    <!-- Procedimientos de la semana -->
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow">
+                        <h2 class="text-xl font-bold mb-4">Procedimientos Semana</h2>
+                        <ul class="space-y-2">
+                            <li>Trasplante Capilar - 2h</li>
+                            <li>PRP - 1h</li>
+                            <li>Mesoterapia - 30min</li>
+                        </ul>
+                    </div>
+
+                    <!-- Duración total -->
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow">
+                        <h2 class="text-xl font-bold mb-4">Duración Total</h2>
+                        <p>12 horas de procedimientos esta semana</p>
+                    </div>
+                </div>
+
+                <!-- Ventas -->
+                <div x-show="tab==='ventas'" class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow w-full">
+                    <h2 class="text-xl font-bold mb-4">Ventas Semana</h2>
+                    <table class="w-full text-left table-auto border-collapse">
+                        <thead>
+                            <tr class="border-b border-gray-300 dark:border-gray-600">
+                                <th class="px-4 py-2">Cliente</th>
+                                <th class="px-4 py-2">Procedimiento</th>
+                                <th class="px-4 py-2">Monto</th>
+                                <th class="px-4 py-2">Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200 dark:border-gray-700">
+                                <td class="px-4 py-2">Juan Pérez</td>
+                                <td class="px-4 py-2">Trasplante Capilar</td>
+                                <td class="px-4 py-2">$12,000</td>
+                                <td class="px-4 py-2">18/08/2025</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 dark:border-gray-700">
+                                <td class="px-4 py-2">María López</td>
+                                <td class="px-4 py-2">PRP</td>
+                                <td class="px-4 py-2">$4,500</td>
+                                <td class="px-4 py-2">18/08/2025</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Especialistas detalle -->
+                <div x-show="tab==='especialistas'" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow">
+                        <h2 class="text-xl font-bold mb-4">Dr. Martínez</h2>
+                        <p>Especialidad: Trasplante Capilar</p>
+                        <p>Procedimientos esta semana: 5</p>
+                        <p>Horas totales: 10h</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow">
+                        <h2 class="text-xl font-bold mb-4">Dra. Gómez</h2>
+                        <p>Especialidad: PRP</p>
+                        <p>Procedimientos esta semana: 3</p>
+                        <p>Horas totales: 3h</p>
+                    </div>
+                </div>
+
+            </main>
+
+
+            <!-- Footer -->
+            <footer class="p-4 bg-white dark:bg-gray-800 shadow text-center text-sm text-gray-500">
+                © 2025 Los Reyes del Injerto - CRM
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

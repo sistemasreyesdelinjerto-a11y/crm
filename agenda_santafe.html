@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Clínica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js"></script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans p-6">
+
+<div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow w-full">
+    <h2 class="text-xl font-bold mb-4 text-gray-800 dark:text-gray-200">Agenda de Procedimientos</h2>
+    
+    <div id="calendar" class="w-full h-[700px] border border-gray-300 dark:border-gray-700 rounded-lg overflow-hidden"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar');
+
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'timeGridWeek', // Vista por defecto: semana
+        themeSystem: 'standard',
+        locale: 'es',
+        nowIndicator: true,
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek'
+        },
+        slotMinTime: "08:00:00",
+        slotMaxTime: "20:00:00",
+        allDaySlot: false,
+        editable: false,
+        selectable: false,
+        events: [
+            {
+                title: 'Trasplante Capilar - Juan Pérez',
+                start: '2025-08-18T10:00:00',
+                end: '2025-08-18T12:00:00',
+                backgroundColor: '#4f46e5',
+                borderColor: '#4f46e5'
+            },
+            {
+                title: 'Tratamiento PRP - María López',
+                start: '2025-08-19T13:00:00',
+                end: '2025-08-19T14:00:00',
+                backgroundColor: '#16a34a',
+                borderColor: '#16a34a'
+            },
+            {
+                title: 'Mesoterapia - Luis Sánchez',
+                start: '2025-08-20T16:00:00',
+                end: '2025-08-20T17:00:00',
+                backgroundColor: '#dc2626',
+                borderColor: '#dc2626'
+            }
+        ]
+    });
+
+    calendar.render();
+});
+</script>
+
+</body>
+</html>
